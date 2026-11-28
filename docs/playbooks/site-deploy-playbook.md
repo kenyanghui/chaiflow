@@ -87,3 +87,6 @@ curl -s -H "Authorization: token $TOKEN" \
 4. **提交后、等构建前**，用 contents API 回读文件头 200 字节，确认是人类可读源码再去等 Actions；不要直接 sleep 看 run 状态。
 5. 构建日志里的文件偏移是相对**仓库实际 blob**的；若推送内容可疑，偏移对不上本地稿时先回读仓库文件，不要在本地稿上找。
 6. Pages 保留上次成功产物，build 失败线上不变——但这不是放松验收的理由，最终仍以线上 bundle grep 新旧词计数为准。
+7. **场域词/禁词验收必须扫线上 bundle**（`assets/index-*.js`），不能只扫本次产出目录：没派给 worker 的既有文件（About/Footer/旧 Navbar）是盲区。2026-11-28 yitang 改版：verifier 扫 /tmp/yt-out 全零，上线后首页 bundle 仍残留 5 处——来自未改的关于页和页脚。多 worker 并行时，「不变文件」也是发布面。
+8. `PATCH /git/refs/heads/<branch>` 的 `sha` 字段**只收 40 位完整 SHA**（tree/commit 端点接受短 SHA，refs 不接受，8 位会 422）；先 `GET /commits/<短sha>` 取完整值。
+9. 回读断言的关键词必须先在本地文件 `grep` 确认存在，且比对 `len(bytes)` 而非字符数——否则断言本身误报，守则会「假失败」中止一次（本次即如此，ref 未动，无线上影响，但白耗一轮排查）。

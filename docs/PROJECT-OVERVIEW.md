@@ -125,6 +125,7 @@
 - `retrospectives/2026-11-11-m31-openclaw-launch.md` — 模块三 3.1 云服务器数字助理上线复盘（openclaw 配置使用版，ea94bd29）；教训=教工具类工作坊派发前先锚定本地实证事实、超时接管清单固化、大文件线上一致性用前缀等长 md5+内容哈希命名双佐证
 - `retrospectives/2026-11-12-m31-hermes-swap-and-publish.md` — 3.1 工作坊 openclaw→hermes 口径纠偏（内容级重写非文本置换，74de7788）+定档 11-15 公众号文章草稿箱发布复盘；教训=相近工具名须消歧（hermes 节点名≠hermes-agent 软件）、npx -y bun 调用式、推送后 manifest 落盘
 - `retrospectives/2026-11-28-git-data-api-base64.md` — Git Data API 推送内容误按 base64 入库致 Pages 构建失败一轮复盘（yitang-site 文案改名）；教训=git/trees content 默认 UTF-8 原文直传、parents 须 40 位 SHA、提交后回读文件头再等构建、构建偏移相对仓库 blob
+- `retrospectives/2026-11-28-yitang-first-workshop-matrix.md` — 矩阵改版 yitang 一堂第一期自学页复盘（3 worker+verifier，dc915862/461e2413）；教训=禁词验收必须扫线上 bundle 而非产出目录（未改的 About/Footer 是盲区）、refs 端点只收 40 位 SHA、回读关键词先本地验证
 - `retrospectives/TEMPLATE.md` — 复盘模板（五段式 GATE/SUCCESS/ACTION/LOOP/SAFE + 行动项四条硬约束：≤5 条/带文件路径/可度量/无指责）
 - `playbooks/site-deploy-playbook.md` — 网站构建/推送/验证运维手册
 - `playbooks/print-materials-playbook.md` — 打印材料 A4 单页（min-height 穿透 print、table 固定字号两个坑）+ 矩阵四块合入三处必改 + 双仓/dist 收尾清单
