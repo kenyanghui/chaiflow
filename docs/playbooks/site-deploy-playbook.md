@@ -76,3 +76,14 @@ curl -s -H "Authorization: token $TOKEN" \
 - 判据：先定位失败步骤——失败在「部署同步」而非 build/lint，即按平台瞬断处理。
 - 处置：同一 SHA 重跑 workflow（Actions 页 Re-run，或 API `POST /repos/{owner}/{repo}/actions/runs/{id}/rerun`）；**连续两次失败**才回查代码与产物。
 - 实测：重跑一次即 success，代码零改动；重跑期间不必改提交，避免制造无意义新 SHA。
+
+## 七、Git Data API 推送内容编码（2026-11-28 实测）
+
+适用：本机 git 对 github.com 443 不通、改用 Git Data API（trees/commits + PATCH refs）推送时。
+
+1. `POST /git/trees` 的 `content` 字段**默认按 UTF-8 原文落库**；只有显式带 `"encoding":"base64"` 才解码。不得先 `b64encode` 再把结果当 `content` 传——那会把 base64 字符串原样写进仓库，构建期才以 `Invalid characters after number` 炸掉（yitang-site e55bc7f9）。
+2. 正确做法：Python `open(path, encoding='utf-8').read()` 直接拼请求体；二进制文件才用 `content: b64, encoding: "base64"`。
+3. `POST /git/commits` 的 `parents` 必须是 40 位完整 SHA，传 `"main"` 会 422；先 `GET /commits/main` 取 sha。
+4. **提交后、等构建前**，用 contents API 回读文件头 200 字节，确认是人类可读源码再去等 Actions；不要直接 sleep 看 run 状态。
+5. 构建日志里的文件偏移是相对**仓库实际 blob**的；若推送内容可疑，偏移对不上本地稿时先回读仓库文件，不要在本地稿上找。
+6. Pages 保留上次成功产物，build 失败线上不变——但这不是放松验收的理由，最终仍以线上 bundle grep 新旧词计数为准。
