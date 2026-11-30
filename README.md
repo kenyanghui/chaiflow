@@ -56,6 +56,7 @@ decisions/ 按日期命名、正文带编号（D12–D28 已入库），每篇�
 | D26 | 三场新坊满编 | 07 DSA/08 通达信/09 QuantDinger 全套上线；教训=worker 超时≠进程死亡（接管前 md5 复查）、deck 打印态一套 HTML 双输出、deploy-pages 默认 10 分钟扛不住大工件 |
 | D27 | 手册截图产线 | 跟做手册图文并茂：实景截图 headless 产线（远端必加 --disable-dev-shm-usage/vtb 只宜本地）+登录墙探针（Sign in 计数/PIL 亮度）+figure.shot 范式+示意图水印红线 |
 | D28 | website-workflow 并入 | 网站迭代经验收拢本仓：三铁律+发布清单融成一册 site-iteration-playbook、两复盘脱敏迁入、原仓删除；教训=公开仓合并先脱敏（IP/token/黑名单词条指针化） |
+| D29 | yitang 反馈 CORS 漏域 | yitang 复用 chai `needs-backend` 反馈接口，后端白名单写死 chai 单值→上线 2 天学员反馈零落库（服务端全绿、预检 204，只能靠客户反馈发现）；教训=新子域调 api.aibay.asia 任一接口上线前必跑 OPTIONS 预检看 ACAO 回显，「网络异常」先 OPTIONS 再读源码；修法=白名单集合+按 Origin 回显+Vary，禁反射 |
 
 ## 复盘与手册的价值点
 
